@@ -7,58 +7,80 @@ Welcome to Open PS2 Loader project
 
 **Changelog**
 
-Version 0.9.3
+=== Version 0.9.3 ===
 
-rev7xx
+rev851
 
 CORE:
 
-    New RDB-based DECI Debugging System.
-    Refactored and optimized CDVDMAN and CDVDFSV.
-    New CDVDMAN streaming mechanism for better streaming performance.
-    Kinder, gentler, and hopefully better IGR mechanism
+    New RDB-based DECI2 Debugging System.
+    Refactored and optimized core modules.
+    New CDVDMAN streaming mechanism for better performance.
+    Kinder, gentler, and hopefully better IGR mechanism    
     Added support for the DTL-T10000, for debugging.
     Updated USB drivers - support drives greater than 1TB but less than 2TB in capacity, plus better reliability.
     Eliminated the need for user-configurable delays in USB support.
-    Slimlined and fixed SMB support.
-    VMC Fix - Slot2 should no longer clone Slot1 and vice versa
+    Improved performance and stability of SMB support.
+    VMC Fix - Slot2 should no longer clone Slot1 and vice versa.
     Removed obsolete Compatibility Modes and needless GSM video modes.
     New PS2RD Cheat Engine port by Doctorxyz.
     Per-Game GSM Support.
-    Support for PC CARD consoles merged into general DEV9 support.
-    Refactored compatibility mode handling for maintainability.
     New super-slim EE core, making mode 1 (Alt EE core) obsolete.
+    Added Accurate Reads mode, for emulating the reading speed and behaviour of the CD/DVD drive.
+    The CallBack Timer (CBT) setting now uses a standardized value and was merged into Accurate Reads mode.
     Added a workaround for some clone network adaptors.
     Mode 7 "IOP threading hack" removed, as the new streaming mechanism has taken care of all related issues.
+    New compatibility mode: "high module storage". For games that need OPL to store its modules elsewhere, 
+    to avoid a memory conflict.
     Improved reading performance of the cdrom device.
-    Improved reliability of some CDVDMAN functions, for more consistent behaviour. 
+    Improved reliability of some CDVDMAN functions, for more consistent behaviour.
+    Improved DVD-DL support.
+    Changed "Disable DVD-DL" to "Emulate DVD-DL" to better explain what it does. It's to emulate DVD-DL support, 
+    for DVD9 rips (games with their 2 layers compacted into 1).
+    Fixed support for SMB usernames and passwords that are longer than 16 characters (limit extended to 31).
+    Fixed renaming functionality for USBExtreme games.
+    Various fixes for games.
 
 GUI:
 
-    Refreshing of the HDD game list is unsupported because it's non-PnP.
-    The USB device will now only be accessed if connected.
+    Improved the behaviour of the auto-refresh option.
     GSM moved to Game Options menu since its a Per-Game option now.
-    Infamous "Blockhead Grande" theme bug SQUARSHED!
-    New device dependent Auto-Refreshing system, for better responsiveness.
-    New Logo by Jay-Jay.
-    Improved error reporting of SMB mode.
-    GUI initialization advanced, so that the user will not have to stare at a black screen for extended periods of time.
+    Infamous "Blockhead Grande" theme bug SQUARSHED! (Themes should now get loaded correctly, 
+    regardless of display settings).
+    New logo design by Berion, new changed icons by El_Patas.
+    Better error reporting and help messages in general.
+    Network settings are now saved in opl_network.cfg.
+    Improved stability, design and UI responsiveness.
     Added missing icon hints.
-    Fixed the problem with the HDLDump server being difficult to shut down.
-    Fixed HDD corruption caused by deleting a game from the HDD unit. 
+    Fixed the problem with the HDLDump server being difficult to shut down properly.
+    Fixed HDD corruption caused by deleting a game from the HDD unit.
+    Added a new network update mechanism, which allows game compatibility records to be 
+    automatically downloaded from the OPL-CL service.
+    SMB server can now be specified by its NetBIOS name.
+    IP address configuration can be set automatically with DHCP, although it is still recommended to reserve an IP
+    address for the PS2 in the network because the DHCP reservation will not be ever renewed while in-game.
+    Renamed "Enable Delete and Rename" to "Enable Write Operations".
+    Changed the delete and modify VMC controls to be disabled instead of hidden, when writes are disabled.
+    ISO disc images no longer strictly need to be named in a special format. Simply put your 
+    ISO files in your CD and DVD folders and OPL will find them.
+    Game history will now be updated; the "towers" behind the "SONY Computer Entertainment" 
+    boot screen should continue to grow.
+    Added support for OTF fonts.
+    Added support for fonts stored on the HDD unit (root of +OPL partition; hdd0:+OPL/) 
+    and USB device (root of device; mass0:/).
 
 GAME FIXES & COMPATIBILITY IMPROVEMENTS:
 
     New patch: Choujikuu Yousai Macross
     New patch: Super Robot Wars IMPACT
     Drive state of sceCdStandby has been changed to PAUSE: Check iTV
-    New streaming mechanism for better playability: Various BEMANI games 
+    New patch: Ratchet and Clank: Up Your Arsenal
+    New patch: The Oneechanbara
+    New patch: The Oneechanpuruu
+    New streaming mechanism for better playability: Various BEMANI games
+    Initialization is performed for search functions: Lifeline 
 
-**==== NOTES ====**
-
-PS2RD Cheat Engine only supports pre-loaded codes inside a CHT file at this time. Also, PS2RD builds of OPL raises game incompatibility significantly to the point where SP193 and BatRastard won't accept game compatibility reports from PS2RD enabled builds of OPL. Also, be aware that using commerical cheat engines (i.e. Codebreaker) with a PS2RD enabled build of OPL will result in a BSOD every time at game launch. You must use a non-PS2RD build for commercial cheat engines.
-
-Version 0.9.2
+=== Version 0.9.2 ===
 
 rev672
 
@@ -101,7 +123,7 @@ COMPATIBILITY:
     Champions of Norrath (HDD)
     New Mode 7 fixes stuttering with games such as DDR and Pop'N Music (HDD ONLY!) 
 
-Version 0.9
+=== Version 0.9 ===
 
 Core:
 
@@ -139,7 +161,7 @@ GUI:
     configurable IGR path (limited to 32 characters)
     switch default background mode to "Art" 
 
-Version 0.8
+=== Version 0.8 ===
 
 Core:
 
@@ -165,7 +187,7 @@ GUI:
     skinnable interface using theme
     added "rename" and "delete" functionalities for games lists 
 
-Version 0.7
+=== Version 0.7 ===
 
     Improved network startups and various fixes
     Added internal HDD support (HDL format)
@@ -182,7 +204,7 @@ Version 0.7
     Zipped Theme support
     Added PCMCIA support for the 18K 
 
-Version 0.6
+=== Version 0.6 ===
 
     Switched to whole new IOP core
     Changed some compatibility modes effect
@@ -191,7 +213,7 @@ Version 0.6
     Support for more embedded NAS devices
     Support for multiple partitions 
 
-Version 0.5
+=== Version 0.5 ===
 
     Added compatibility modes
     isofs/cdvdman now use disc type
@@ -201,35 +223,35 @@ Version 0.5
     Added language support
     It works in PS3 with PS2 emulation by software 
 
-Version 0.41
+=== Version 0.41 ===
 
     Added theme support
     Now uses latest usb driver from svn 
 
-Version 0.4
+=== Version 0.4 ===
 
     New interface
     Core and drivers 100% open source 
 
-Version 0.3
+=== Version 0.3 ===
 
     Discontinued (open usb loader starts) 
 
-Version 0.2b
+=== Version 0.2b ===
 
     It uses a embedded free USBD module.
     Select video mode 
 
-Version 0.2
+=== Version 0.2 ===
 
     Replace USB Advance's reset function for a reset using "rom0:UDNL rom0:EELOADCNF" as argument.
     It works in PS3 with PS2 emulation by software 
 
-Version 0.1
+=== Version 0.1 ===
 
     Replaces ExtraeModulo() function instead of run after that. 
 
-Version 0.0
+=== Version 0.0 ===
 
     Initial version
 
