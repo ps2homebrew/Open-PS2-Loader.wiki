@@ -2,7 +2,7 @@
 
 ***
 
-Open PS2 Loader supports USB mass storage devices type, up to 2TB with only one partition formatted with FAT (FAT32 or FAT16). 
+Open PS2 Loader supports USB mass storage devices type up to 2TB with only one partition formatted with FAT (FAT32 or FAT16). 
 Your games must be either in the USBExtreme format or in the ISO format (ISO9660 disc image). OPL related files must be defragmented.
 
 ***
@@ -23,14 +23,14 @@ The installation method depends on the size and type of your PS2 game image.
 
 ## _A better experience (optional step):_
 
-In fact, you only need a FAT USB device with one main partition and all files used for OPL should be defragmented and meet the requirements for the game installation. But for a better experience, we kindly recommend using the below tips.
+You only need a FAT USB device with one main partition and all files used for OPL should be defragmented and meet the requirements for the game installation. But for a better experience, we kindly recommend using the below tips.
 Before start using the USB device, backup all the data from it and format all space as **FAT32** partition with the **biggest** cluster size. You can use the "Quick format" method.
 ### Fragmentation
 The biggest problem is file fragmentation. To avoid fragmentation try to use the following tips.
 * Keep only one copy/delete/installation operation at a time.
 * Don't delete anything from USB or move anything on USB!!! (after you delete something from USB and then later copy something to USB there is a very high chance that your game will become fragmented, the same true for file moving).
-* Do not install games in USBExtreme format if the USB device already has installed games in USBExtreme format! Only the first installation process will keep your USB defragmented, each next installation will fragment your _ul.cfg_ file. So try to install all your big games one try.
-* If USB became fragmented do the following: backup whole USB content somewhere, format your USB flash as described in this guide, and then restore all files back. **Don't defragment your USB device directly with some tools!!!** There are several reasons to not do it: you will shorten your USB life, the defragmentation process will be very slow (about 3-5 times slower than a backup-format-restore method), the defragmentation process can fail if you have low free space.
+* Do not install games in USBExtreme format if the USB device already has installed games in USBExtreme format! Only the first installation process will keep your USB defragmented, each next installation will fragment your _ul.cfg_ file. So try to install all your big games in one try.
+* If USB became fragmented do the following: backup whole USB content somewhere, format your USB flash as described in this guide, and then restore all files. **Don't defragment your USB device directly with some tools!!!** There are several reasons to not do it: you will shorten your USB life, the defragmentation process will be very slow (about 3-5 times slower than a backup-format-restore method), the defragmentation process can fail if you have low free space.
 
 ***
 
@@ -41,7 +41,7 @@ You need to enable your USB Device in the app before you can use it. In the OPL 
 * your USB device has not been properly formatted to FAT32 ;
 * if you used USBExtreme format, they might haven't been properly installed ;
 * if you used USBExtreme format, the ul.cfg file is missing or corrupted (fix it using your USBExtreme format compliant installer tool);
-* if you used ISO format, you can try to rename your game using syntax _<game_ID>.Name of your game.iso_ - few games reported really needs this;
+* if you used ISO format, you can try to rename your game using syntax _<game_ID>.Name of your game.iso_ - few games reported needs this;
 * your USB device is either not compatible or damaged/defective;
 * (...)
 
